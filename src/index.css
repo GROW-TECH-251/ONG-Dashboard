@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-green:      #1a6b3c;
+    --color-green-l:    #22873f;
+    --color-green-d:    #124d2b;
+    --color-gold:       #d4a017;
+    --color-gold-l:     #e8b520;
+    --color-dark:       #0f172a;
+    --color-text:       #1a1a1a;
+    --color-muted:      #6b7280;
+    --color-bg:         #f8faf9;
+    --font-display:     'Playfair Display', Georgia, serif;
+    --font-body:        'DM Sans', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer components {
+  /* Boutons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white
+           transition-all duration-200 shadow-ong;
+    background: var(--color-green);
+  }
+  .btn-primary:hover {
+    background: var(--color-green-l);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 30px rgba(26,107,60,0.3);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white
+           transition-all duration-200;
+    background: var(--color-gold);
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-l);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold
+           border-2 transition-all duration-200;
+    border-color: var(--color-green);
+    color: var(--color-green);
+  }
+  .btn-outline:hover {
+    background: var(--color-green);
+    color: white;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold
+           border-2 border-white text-white transition-all duration-200;
+  }
+  .btn-outline-white:hover {
+    @apply bg-white;
+    color: var(--color-green);
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-300;
+  }
+  .card:hover {
+    @apply shadow-hover;
+    transform: translateY(-4px);
+  }
+
+  /* Badges statut */
+  .badge-actif {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-green-100 text-green-800;
+  }
+  .badge-planifie {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-blue-100 text-blue-800;
+  }
+  .badge-termine {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-gray-100 text-gray-700;
+  }
+  .badge-suspendu {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold
+           bg-red-100 text-red-800;
+  }
+
+  /* Section headings */
+  .section-tag {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4;
+    background: rgba(26,107,60,0.08);
+    color: var(--color-green);
+  }
+
+  .section-title {
+    @apply text-4xl font-bold mb-4;
+    font-family: var(--font-display);
+    color: var(--color-text);
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-500 max-w-2xl;
+  }
+
+  /* Barre de progression */
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-100 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700;
+    background: var(--color-green);
+  }
+
+  /* Navbar */
+  .nav-link {
+    @apply text-sm font-medium transition-colors duration-200;
+    color: var(--color-text);
+  }
+  .nav-link:hover {
+    color: var(--color-green);
+  }
+  .nav-link.active {
+    color: var(--color-green);
+    font-weight: 600;
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 text-sm
+           focus:outline-none focus:ring-2 transition-all duration-200;
+    font-family: var(--font-body);
+  }
+  .input-field:focus {
+    border-color: var(--color-green);
+    --tw-ring-color: rgba(26,107,60,0.2);
+  }
+
+  /* Leaflet custom */
+  .leaflet-container {
+    border-radius: 1rem;
+    z-index: 1;
+  }
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--color-green); border-radius: 3px; }
+
+/* Animations reveal au scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Recharts custom */
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-body);
+  font-size: 12px;
+  fill: var(--color-muted);
+}
+.recharts-tooltip-wrapper {
+  font-family: var(--font-body);
+}
